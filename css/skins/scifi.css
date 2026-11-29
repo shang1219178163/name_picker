@@ -58,20 +58,18 @@ html[data-skin="scifi"] body {
 /* 星云 */
 .sf-nebula {
   position: absolute;
-  inset: -20%;
+  inset: -12%;
   background:
     radial-gradient(36% 30% at 30% 30%, rgba(139, 92, 246, 0.44), transparent 70%),
     radial-gradient(30% 26% at 72% 22%, rgba(64, 224, 255, 0.3), transparent 72%),
     radial-gradient(26% 22% at 58% 74%, rgba(255, 79, 216, 0.22), transparent 74%);
-  filter: blur(30px);
+  filter: blur(22px);
   animation: sf-nebula 26s ease-in-out infinite alternate;
 }
 
 @keyframes sf-nebula {
   from { transform: scale(1) translateY(0); }
   to { transform: scale(1.08) translateY(-2%); }
-}
-
 }
 
 /* 银河斜带 */
@@ -285,9 +283,7 @@ html[data-skin="scifi"] body {
   padding: 7px 14px;
   border: 1px solid rgba(120, 200, 255, 0.22);
   border-radius: 999px;
-  background: rgba(14, 18, 44, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(14, 18, 44, 0.72);
   color: var(--sf-muted);
   font-size: clamp(11px, 1.7vh, 12.5px);
   letter-spacing: 0.04em;
@@ -327,9 +323,7 @@ html[data-skin="scifi"] body {
   height: 44px;
   border: 1px solid rgba(120, 200, 255, 0.22);
   border-radius: 13px;
-  background: rgba(14, 18, 44, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(14, 18, 44, 0.72);
   color: var(--sf-muted);
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(180, 230, 255, 0.08);
@@ -423,10 +417,10 @@ html[data-skin="scifi"] body {
 }
 
 @keyframes sf-sweep {
-  0% { top: -20%; opacity: 0; }
+  0% { transform: translateY(0); opacity: 0; }
   10% { opacity: 1; }
   88% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  100% { transform: translateY(667%); opacity: 0; }
 }
 
 /* ---------- 立体姓名 ---------- */
@@ -533,9 +527,7 @@ html[data-skin="scifi"] body {
   padding: 0 clamp(26px, 3vw, 40px);
   border: 1px solid rgba(120, 200, 255, 0.28);
   border-radius: 999px;
-  background: rgba(12, 20, 44, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(12, 20, 44, 0.72);
   color: #dff3ff;
   font-family: inherit;
   font-size: clamp(15px, 2.1vh, 17px);
