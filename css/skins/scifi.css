@@ -815,6 +815,77 @@ html[data-skin="scifi"] .settings-drawer {
 .setting > span { color: var(--sf-muted); }
 .setting-skin { margin-top: 4px; }
 
+/* ---------- 星云旋转设置 ---------- */
+.sf-motion { padding-top: 2px; }
+
+.sf-motion-title {
+  margin: 10px 0 2px;
+  color: var(--sf-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.sf-motion .setting {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+.sf-speed {
+  color: var(--sf-cyan);
+  font-family: var(--sf-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.sf-range {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sf-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(111, 227, 255, 0.75), rgba(168, 85, 247, 0.6));
+}
+
+.sf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #d8f8ff;
+  box-shadow: 0 0 10px rgba(111, 227, 255, 0.85);
+}
+
+.sf-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(111, 227, 255, 0.75), rgba(168, 85, 247, 0.6));
+}
+
+.sf-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #d8f8ff;
+  box-shadow: 0 0 10px rgba(111, 227, 255, 0.85);
+}
+
+.sf-range:focus-visible {
+  outline: 2px solid rgba(111, 227, 255, 0.8);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
 .settings-select {
   min-width: 96px;
   height: 32px;
