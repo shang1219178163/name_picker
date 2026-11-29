@@ -372,7 +372,7 @@
     }
 
     function startLoop() {
-      if (reduceMotion || raf || motion.speed === 0) return;
+      if (reduceMotion || raf || document.hidden || motion.speed === 0) return;
       last = 0;
       lastPaint = 0;
       raf = requestAnimationFrame(tick);
@@ -402,6 +402,7 @@
       fieldStars = [];
       if (!disposer) {
         window.removeEventListener('resize', onResize);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       }
     }
 
@@ -413,11 +414,22 @@
       }, 160);
     }
 
+    /* 页面隐藏时停止绘制，回到页面后从当前角度继续 */
+    function onVisibilityChange() {
+      if (document.hidden) {
+        stopLoop();
+        return;
+      }
+      startLoop();
+    }
+
     if (disposer) {
       disposer.on(window, 'resize', onResize);
+      disposer.on(document, 'visibilitychange', onVisibilityChange);
       disposer.add(cleanup);
     } else {
       window.addEventListener('resize', onResize);
+      document.addEventListener('visibilitychange', onVisibilityChange);
     }
 
     layout();

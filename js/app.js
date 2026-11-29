@@ -183,6 +183,13 @@
     core.importFile(file);
   });
 
+  /* ---------- 页面隐藏：暂停所有 CSS 动画 ---------- */
+  function syncPageHidden() {
+    document.documentElement.classList.toggle('np-page-hidden', document.hidden);
+  }
+  document.addEventListener('visibilitychange', syncPageHidden);
+  syncPageHidden();
+
   /* ---------- 启动 ---------- */
   const saved = storage.getJSON('picker.skin', 'classic');
   activateSkin(NamePicker.skins.has(saved) ? saved : 'classic', { initial: true });

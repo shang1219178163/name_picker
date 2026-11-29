@@ -32,3 +32,10 @@ body {
 html.settings-open {
   overflow: hidden;
 }
+
+/* 页面隐藏时暂停所有 CSS 动画（含伪元素），减少后台占用 */
+html.np-page-hidden *,
+html.np-page-hidden *::before,
+html.np-page-hidden *::after {
+  animation-play-state: paused !important;
+}
