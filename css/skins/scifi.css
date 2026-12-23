@@ -60,9 +60,9 @@ html[data-skin="scifi"] body {
   position: absolute;
   inset: -12%;
   background:
-    radial-gradient(36% 30% at 30% 30%, rgba(139, 92, 246, 0.44), transparent 70%),
-    radial-gradient(30% 26% at 72% 22%, rgba(64, 224, 255, 0.3), transparent 72%),
-    radial-gradient(26% 22% at 58% 74%, rgba(255, 79, 216, 0.22), transparent 74%);
+    radial-gradient(36% 30% at 30% 30%, rgba(139, 92, 246, 0.56), transparent 70%),
+    radial-gradient(30% 26% at 72% 22%, rgba(64, 224, 255, 0.4), transparent 72%),
+    radial-gradient(26% 22% at 58% 74%, rgba(255, 79, 216, 0.3), transparent 74%);
   filter: blur(22px);
   animation: sf-nebula 26s ease-in-out infinite alternate;
 }

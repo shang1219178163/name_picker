@@ -139,10 +139,10 @@
 
       // 盘面弥散辉光
       const disc = lctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.02);
-      disc.addColorStop(0, 'rgba(150, 130, 255, 0.36)');
-      disc.addColorStop(0.22, 'rgba(120, 150, 255, 0.24)');
-      disc.addColorStop(0.5, 'rgba(140, 100, 230, 0.14)');
-      disc.addColorStop(0.8, 'rgba(90, 60, 170, 0.07)');
+      disc.addColorStop(0, 'rgba(172, 150, 255, 0.5)');
+      disc.addColorStop(0.22, 'rgba(128, 170, 255, 0.34)');
+      disc.addColorStop(0.5, 'rgba(162, 108, 255, 0.22)');
+      disc.addColorStop(0.8, 'rgba(112, 70, 205, 0.11)');
       disc.addColorStop(1, 'rgba(20, 10, 60, 0)');
       lctx.fillStyle = disc;
       lctx.beginPath();
@@ -151,9 +151,9 @@
 
       // 核球暖光
       const coreGlow = lctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.34);
-      coreGlow.addColorStop(0, 'rgba(255, 250, 232, 0.9)');
-      coreGlow.addColorStop(0.3, 'rgba(255, 228, 180, 0.54)');
-      coreGlow.addColorStop(0.68, 'rgba(255, 190, 130, 0.18)');
+      coreGlow.addColorStop(0, 'rgba(255, 252, 238, 0.98)');
+      coreGlow.addColorStop(0.3, 'rgba(255, 236, 196, 0.66)');
+      coreGlow.addColorStop(0.68, 'rgba(255, 200, 145, 0.24)');
       coreGlow.addColorStop(1, 'rgba(255, 170, 110, 0)');
       lctx.fillStyle = coreGlow;
       lctx.beginPath();
@@ -171,7 +171,7 @@
           ? (rand() < 0.72 ? 0 : 6)
           : (rand() < 0.5 ? 0 : (rand() < 0.75 ? 6 : 1));
         paintStar(Math.cos(th) * rr, Math.sin(th) * rr, tone,
-          2.8 + Math.pow(rand(), 2) * 6.5, 0.45 + rand() * 0.55);
+          3 + Math.pow(rand(), 2) * 7, 0.55 + rand() * 0.45);
       }
 
       // 盘面弥散恒星：内密外疏
@@ -184,7 +184,7 @@
         else if (rr < radius * 0.65) tone = rand() < 0.5 ? 2 : 3;
         else tone = rand() < 0.55 ? 3 : (rand() < 0.7 ? 4 : 5);
         paintStar(Math.cos(th) * rr, Math.sin(th) * rr, tone,
-          1.8 + Math.pow(rand(), 2.4) * 5, 0.24 + Math.pow(rand(), 1.7) * 0.6);
+          2 + Math.pow(rand(), 2.4) * 5.2, 0.32 + Math.pow(rand(), 1.7) * 0.6);
       }
 
       // 旋臂：对数螺旋 + 团块星协，主臂 2 条 + 次臂 2 条
@@ -214,8 +214,8 @@
             let tone;
             if (arm.major) tone = rand() < 0.62 ? 1 : (rand() < 0.82 ? 2 : (rand() < 0.94 ? 3 : 5));
             else tone = rand() < 0.5 ? 2 : (rand() < 0.82 ? 3 : 4);
-            const size = (arm.major ? 1.8 : 1.6) + Math.pow(rand(), 2.6) * (arm.major ? 5.4 : 4.4);
-            const alpha = (arm.major ? 0.4 : 0.33) + Math.pow(rand(), 1.4) * (arm.major ? 0.6 : 0.55);
+            const size = (arm.major ? 2 : 1.8) + Math.pow(rand(), 2.6) * (arm.major ? 5.6 : 4.6);
+            const alpha = (arm.major ? 0.48 : 0.4) + Math.pow(rand(), 1.4) * (arm.major ? 0.52 : 0.5);
             const a = th + dth;
             paintStar(Math.cos(a) * r2, Math.sin(a) * r2, tone, size, alpha);
           }
@@ -224,13 +224,21 @@
               r: rr + (rand() - 0.5) * radius * 0.03,
               th: th - width * 1.1,
               size: radius * (0.035 + rand() * 0.055),
-              alpha: 0.3 + rand() * 0.32
+              alpha: 0.22 + rand() * 0.28
             });
           }
-          if (arm.major && rand() < 0.14) {
+          if (arm.major && rand() < 0.22) {
             const a = th + (rand() - 0.5) * width * 2;
             paintStar(Math.cos(a) * rr, Math.sin(a) * rr, 5,
-              radius * (0.02 + rand() * 0.03), 0.08 + rand() * 0.1);
+              radius * (0.025 + rand() * 0.04), 0.14 + rand() * 0.16);
+          }
+          // 彩色星云光带：蓝 / 紫 / 粉的大片柔光
+          if (rand() < 0.34) {
+            const nebulaTones = [2, 4, 5];
+            const tone = nebulaTones[Math.floor(rand() * nebulaTones.length)];
+            const a = th + (rand() - 0.5) * width * 3;
+            paintStar(Math.cos(a) * rr, Math.sin(a) * rr, tone,
+              radius * (0.05 + rand() * 0.06), 0.08 + rand() * 0.08);
           }
         }
       });
@@ -262,8 +270,8 @@
           r: rr,
           th,
           tone: rand() < 0.7 ? 0 : 1,
-          size: major ? 9 + rand() * 10 : 6 + rand() * 6,
-          alpha: 0.8 + rand() * 0.2
+          size: major ? 10 + rand() * 12 : 7 + rand() * 7,
+          alpha: 0.85 + rand() * 0.15
         });
       }
       for (const b of brights) {
