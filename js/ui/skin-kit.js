@@ -139,6 +139,8 @@
           trigger: els.settingsBtn,
           title: '设置',
           importLabel: '导入 Excel',
+          sections: config.sections,
+          onReset: config.onReset,
           app: {
             listSkins: ctx.app.listSkins,
             currentSkinId: ctx.app.currentSkinId,
